@@ -1,1 +1,30 @@
-<p>dashboard is working as expected!</p>
+<div class="dashboard">
+  <div class="page-heading">
+    <div>
+      <h2>Dashboard</h2>
+      <p>Visão geral da gestão acadêmica.</p>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    @for (stat of stats; track stat.title) {
+      <article class="stat-card">
+        <div class="stat-info">
+          <span>{{ stat.title }}</span>
+          <strong>{{ stat.value }}</strong>
+        </div>
+
+        <div class="stat-icon">
+          {{ stat.icon }}
+        </div>
+      </article>
+    }
+  </div>
+
+  <section class="dashboard-section">
+    <h3>Bem-vindo ao Cursora!</h3>
+    <p>
+      Utilize o menu lateral para gerenciar cursos, alunos e mais. Além de acessar os registros de auditoria.
+    </p>
+  </section>
+</div>
