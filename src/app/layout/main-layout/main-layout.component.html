@@ -67,8 +67,22 @@
       </div>
 
       <div class="user-info">
-        <span>Usuário</span>
-        <strong>Coordenador</strong>
+        @if (isAuthenticated$ | async) {
+          @if (user$ | async; as user) {
+            <div class="user-details">
+              <span>Usuário</span>
+              <strong>{{ user.name || user.email || "Usuário" }}</strong>
+            </div>
+          }
+
+          <button type="button" class="auth-button" (click)="logout()">
+            Sair
+          </button>
+        } @else {
+          <button type="button" class="auth-button" (click)="login()">
+            Entrar
+          </button>
+        }
       </div>
     </header>
 

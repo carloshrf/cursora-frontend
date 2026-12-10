@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
+import { StudentService } from '../../services/student.service';
 
 @Component({
   selector: 'app-dashboard',
@@ -7,7 +8,16 @@ import { Component } from '@angular/core';
   templateUrl: './dashboard.component.html',
   styleUrl: './dashboard.component.css',
 })
-export class DashboardComponent {
+export class DashboardComponent implements OnInit {
+  private readonly studentService = inject(StudentService);
+
+  ngOnInit(): void {
+    this.studentService.findAll().subscribe({
+      next: (students) => console.log('Alunos carregados:', students),
+      error: (error) => console.error('Erro ao carregar alunos:', error),
+    });
+  }
+
   stats = [
     { title: 'Total de alunos', value: 128, icon: '👨‍🎓' },
     { title: 'Total de cursos', value: 12, icon: '📚' },

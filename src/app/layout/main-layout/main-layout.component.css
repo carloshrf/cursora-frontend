@@ -121,6 +121,31 @@ nav a.active {
   font-weight: bold;
 }
 
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-button {
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.auth-button:hover {
+  background: #1d4ed8;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
 
 @media (max-width: 1024px) {
   .sidebar {
