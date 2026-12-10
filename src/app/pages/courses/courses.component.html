@@ -1,1 +1,143 @@
-<p>courses? yes, here we have courses!</p>
+<div class="courses-page">
+  <div class="page-heading">
+    <div>
+      <h2>Cursos</h2>
+      <p>Gerencie os cursos disponíveis na plataforma.</p>
+    </div>
+
+    <button type="button" class="primary-button" (click)="openForm()">
+      + Novo curso
+    </button>
+  </div>
+
+  @if (showForm) {
+    <section class="form-section">
+      <div class="form-header">
+        <h3>{{ editingCourseId ? "Editar curso" : "Novo curso" }}</h3>
+
+        <button type="button" class="close-button" (click)="closeForm()">
+          ×
+        </button>
+      </div>
+
+      <form (ngSubmit)="saveCourse()" #courseFormRef="ngForm">
+        <div class="form-fields">
+          <div class="form-group">
+            <label for="name">Nome</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              [(ngModel)]="courseForm.name"
+              placeholder="Digite o nome do curso"
+              maxlength="150"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Descrição</label>
+            <textarea
+              id="description"
+              name="description"
+              [(ngModel)]="courseForm.description"
+              placeholder="Descreva o curso (opcional)"
+              rows="3"
+            ></textarea>
+          </div>
+        </div>
+
+        @if (formError) {
+          <p class="form-error">{{ formError }}</p>
+        }
+
+        <div class="form-actions">
+          <button
+            type="button"
+            class="secondary-button"
+            (click)="closeForm()"
+            [disabled]="saving"
+          >
+            Cancelar
+          </button>
+
+          <button
+            type="submit"
+            class="primary-button"
+            [disabled]="saving || courseFormRef.invalid"
+          >
+            {{
+              saving
+                ? "Salvando..."
+                : editingCourseId
+                  ? "Salvar alterações"
+                  : "Cadastrar curso"
+            }}
+          </button>
+        </div>
+      </form>
+    </section>
+  }
+
+  <section class="courses-section">
+    <div class="section-header">
+      <div>
+        <h3>Todos os cursos</h3>
+        <span>{{ courses.length }} curso(s) cadastrado(s)</span>
+      </div>
+    </div>
+
+    @if (loading) {
+      <div class="feedback">Carregando cursos...</div>
+    } @else if (errorMessage) {
+      <div class="feedback error">
+        {{ errorMessage }}
+        <button type="button" (click)="loadCourses()">Tentar novamente</button>
+      </div>
+    } @else if (courses.length === 0) {
+      <div class="feedback">Nenhum curso cadastrado.</div>
+    } @else {
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>Descrição</th>
+              <th>ID</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (course of courses; track course.id) {
+              <tr>
+                <td>{{ course.name }}</td>
+                <td>{{ course.description || "Sem descrição" }}</td>
+                <td class="course-id">{{ course.id }}</td>
+                <td>
+                  <div class="action-buttons">
+                    <button
+                      type="button"
+                      class="edit-button"
+                      (click)="editCourse(course)"
+                    >
+                      Editar
+                    </button>
+
+                    <button
+                      type="button"
+                      class="delete-button"
+                      (click)="deleteCourse(course)"
+                    >
+                      Excluir
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>
