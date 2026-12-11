@@ -220,6 +220,8 @@ tbody tr:last-child td {
   background: #fff;
   color: #dc2626;
   font-size: 13px;
+  min-height: 36px;
+  min-width: 36px;
   font-weight: 600;
   cursor: pointer;
 }
