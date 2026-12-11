@@ -10,15 +10,15 @@ export const permissionGuard: CanActivateFn = (route) => {
   const requiredPermission = route.data['permission'] as string;
 
   if (!requiredPermission) {
-    return router.createUrlTree(['/dashboard']);
+    return router.createUrlTree(['/students']);
   }
 
   return authMeService.user$.pipe(
     map((user) =>
       user.permissions?.includes(requiredPermission)
         ? true
-        : router.createUrlTree(['/dashboard']),
+        : router.createUrlTree(['/students']),
     ),
-    catchError(() => of(router.createUrlTree(['/dashboard']))),
+    catchError(() => of(router.createUrlTree(['/login']))),
   );
 };

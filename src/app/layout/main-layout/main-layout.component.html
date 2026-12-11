@@ -16,13 +16,6 @@
       <nav>
         <span class="nav-section">MENU PRINCIPAL</span>
 
-        <a
-          routerLink="/dashboard"
-          routerLinkActive="active"
-          (click)="closeMenu()"
-          >Dashboard</a
-        >
-
         @if (hasPermission("read:students")) {
           <a
             routerLink="/students"
@@ -90,15 +83,10 @@
               <strong>{{ user.name || user.email || "Usuário" }}</strong>
             </div>
           }
-
-          <button type="button" class="auth-button" (click)="logout()">
-            Sair
-          </button>
-        } @else {
-          <button type="button" class="auth-button" (click)="login()">
-            Entrar
-          </button>
         }
+        <button type="button" class="auth-button" (click)="logout()">
+          Sair
+        </button>
       </div>
     </header>
 

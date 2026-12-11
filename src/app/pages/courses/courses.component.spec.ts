@@ -1,6 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
 
 import { CoursesComponent } from './courses.component';
+import { CourseService } from '../../services/course.service';
+import { AuthMeService } from '../../services/auth-me.service';
 
 describe('CoursesComponent', () => {
   let component: CoursesComponent;
@@ -8,10 +11,26 @@ describe('CoursesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CoursesComponent]
-    })
-    .compileComponents();
-    
+      imports: [CoursesComponent],
+      providers: [
+        {
+          provide: CourseService,
+          useValue: {
+            findAll: () => of([]),
+          },
+        },
+        {
+          provide: AuthMeService,
+          useValue: {
+            user$: of({
+              userId: 'test-user',
+              permissions: ['read:courses'],
+            }),
+          },
+        },
+      ],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(CoursesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
