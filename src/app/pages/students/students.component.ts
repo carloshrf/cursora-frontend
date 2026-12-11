@@ -1,5 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { AuthMeService } from '../../services/auth-me.service';
 import {
   Student,
   StudentRequest,
@@ -15,6 +16,13 @@ import {
 })
 export class StudentsComponent implements OnInit {
   private readonly studentService = inject(StudentService);
+  private readonly authMeService = inject(AuthMeService);
+
+  permissions: string[] = [];
+
+  hasPermission(permission: string): boolean {
+    return this.permissions.includes(permission);
+  }
 
   students: Student[] = [];
   loading = false;
@@ -33,6 +41,15 @@ export class StudentsComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadStudents();
+
+    this.authMeService.user$.subscribe({
+      next: (user) => {
+        this.permissions = user.permissions ?? [];
+      },
+      error: (error) => {
+        console.error('Erro ao carregar permissões:', error);
+      },
+    });
   }
 
   loadStudents(): void {

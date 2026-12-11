@@ -1,10 +1,10 @@
-
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { AuthMeService } from '../../services/auth-me.service';
 import {
   Course,
   CourseRequest,
-  CourseService
+  CourseService,
 } from '../../services/course.service';
 
 @Component({
@@ -12,10 +12,17 @@ import {
   standalone: true,
   imports: [FormsModule],
   templateUrl: './courses.component.html',
-  styleUrl: './courses.component.css'
+  styleUrl: './courses.component.css',
 })
 export class CoursesComponent implements OnInit {
   private readonly courseService = inject(CourseService);
+  private readonly authMeService = inject(AuthMeService);
+
+  permissions: string[] = [];
+
+  hasPermission(permission: string): boolean {
+    return this.permissions.includes(permission);
+  }
 
   courses: Course[] = [];
   loading = false;
@@ -29,11 +36,20 @@ export class CoursesComponent implements OnInit {
 
   courseForm: CourseRequest = {
     name: '',
-    description: null
+    description: null,
   };
 
   ngOnInit(): void {
     this.loadCourses();
+
+    this.authMeService.user$.subscribe({
+      next: (user) => {
+        this.permissions = user.permissions ?? [];
+      },
+      error: (error) => {
+        console.error('Erro ao carregar permissões:', error);
+      },
+    });
   }
 
   loadCourses(): void {
@@ -49,7 +65,7 @@ export class CoursesComponent implements OnInit {
         console.error('Erro ao carregar cursos:', error);
         this.errorMessage = 'Não foi possível carregar os cursos.';
         this.loading = false;
-      }
+      },
     });
   }
 
@@ -65,7 +81,7 @@ export class CoursesComponent implements OnInit {
 
     this.courseForm = {
       name: course.name,
-      description: course.description
+      description: course.description,
     };
 
     this.formError = '';
@@ -89,7 +105,7 @@ export class CoursesComponent implements OnInit {
 
     const request: CourseRequest = {
       name: this.courseForm.name.trim(),
-      description: this.courseForm.description?.trim() || null
+      description: this.courseForm.description?.trim() || null,
     };
 
     const request$ = this.editingCourseId
@@ -109,13 +125,13 @@ export class CoursesComponent implements OnInit {
           error.error?.message || 'Não foi possível salvar o curso.';
 
         this.saving = false;
-      }
+      },
     });
   }
 
   deleteCourse(course: Course): void {
     const confirmed = window.confirm(
-      `Tem certeza que deseja excluir o curso "${course.name}"?`
+      `Tem certeza que deseja excluir o curso "${course.name}"?`,
     );
 
     if (!confirmed) {
@@ -130,9 +146,9 @@ export class CoursesComponent implements OnInit {
         console.error('Erro ao excluir curso:', error);
 
         window.alert(
-          error.error?.message || 'Não foi possível excluir o curso.'
+          error.error?.message || 'Não foi possível excluir o curso.',
         );
-      }
+      },
     });
   }
 }

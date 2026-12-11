@@ -5,12 +5,14 @@
       <p>Gerencie as matrículas dos alunos nos cursos.</p>
     </div>
 
-    <button type="button" class="primary-button" (click)="openForm()">
-      + Nova matrícula
-    </button>
+    @if (hasPermission("create:enrollments")) {
+      <button type="button" class="primary-button" (click)="openForm()">
+        + Nova matrícula
+      </button>
+    }
   </div>
 
-  @if (showForm) {
+  @if (showForm && hasPermission("create:enrollments")) {
     <section class="form-section">
       <div class="form-header">
         <h3>Nova matrícula</h3>
@@ -113,7 +115,9 @@
               <th>Aluno</th>
               <th>Curso</th>
               <th>Data da matrícula</th>
-              <th>Ações</th>
+              @if (hasPermission("delete:enrollments")) {
+                <th>Ações</th>
+              }
             </tr>
           </thead>
 
@@ -125,13 +129,15 @@
                 <td>{{ enrollment.enrolledAt | date: "dd/MM/yyyy HH:mm" }}</td>
                 <td>
                   <div class="action-buttons">
-                    <button
-                      type="button"
-                      class="delete-button"
-                      (click)="deleteEnrollment(enrollment)"
-                    >
-                      Excluir
-                    </button>
+                    @if (hasPermission("delete:enrollments")) {
+                      <button
+                        type="button"
+                        class="delete-button"
+                        (click)="deleteEnrollment(enrollment)"
+                      >
+                        Excluir
+                      </button>
+                    }
                   </div>
                 </td>
               </tr>

@@ -11,7 +11,7 @@ describe('StudentsComponent', () => {
       imports: [StudentsComponent]
     })
     .compileComponents();
-    
+
     fixture = TestBed.createComponent(StudentsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

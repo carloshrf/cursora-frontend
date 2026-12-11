@@ -73,11 +73,6 @@ tbody tr:last-child td {
   border-bottom: none;
 }
 
-.student-id {
-  color: #94a3b8;
-  font-size: 12px;
-}
-
 .feedback {
   padding: 40px 20px;
   text-align: center;
@@ -278,9 +273,5 @@ tbody tr:last-child td {
   th,
   td {
     padding: 13px 16px;
-  }
-
-  .student-id {
-    min-width: 240px;
   }
 }

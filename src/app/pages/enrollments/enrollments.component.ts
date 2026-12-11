@@ -6,6 +6,7 @@ import { map, switchMap } from 'rxjs/operators';
 
 import { StudentService, Student } from '../../services/student.service';
 import { CourseService, Course } from '../../services/course.service';
+import { AuthMeService } from '../../services/auth-me.service';
 import {
   EnrollmentService,
   Enrollment,
@@ -22,6 +23,13 @@ export class EnrollmentsComponent implements OnInit {
   private readonly studentService = inject(StudentService);
   private readonly courseService = inject(CourseService);
   private readonly enrollmentService = inject(EnrollmentService);
+  private readonly authMeService = inject(AuthMeService);
+
+  permissions: string[] = [];
+
+  hasPermission(permission: string): boolean {
+    return this.permissions.includes(permission);
+  }
 
   students: Student[] = [];
   courses: Course[] = [];
@@ -40,6 +48,15 @@ export class EnrollmentsComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadData();
+
+    this.authMeService.user$.subscribe({
+      next: (user) => {
+        this.permissions = user.permissions ?? [];
+      },
+      error: (error) => {
+        console.error('Erro ao carregar permissões:', error);
+      },
+    });
   }
 
   loadData(): void {

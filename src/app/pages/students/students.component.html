@@ -5,12 +5,17 @@
       <p>Gerencie os alunos cadastrados na plataforma.</p>
     </div>
 
-    <button type="button" class="primary-button" (click)="openForm()">
-      + Novo aluno
-    </button>
+    @if (hasPermission("create:students")) {
+      <button type="button" class="primary-button" (click)="openForm()">
+        + Novo aluno
+      </button>
+    }
   </div>
 
-  @if (showForm) {
+  @if (
+    showForm &&
+    (hasPermission("create:students") || hasPermission("update:students"))
+  ) {
     <section class="form-section">
       <div class="form-header">
         <h3>{{ editingStudentId ? "Editar aluno" : "Novo aluno" }}</h3>
@@ -104,8 +109,12 @@
             <tr>
               <th>Nome</th>
               <th>E-mail</th>
-              <th>ID</th>
-              <th>Ações</th>
+              @if (
+                hasPermission("update:students") ||
+                hasPermission("delete:students")
+              ) {
+                <th>Ações</th>
+              }
             </tr>
           </thead>
 
@@ -114,24 +123,27 @@
               <tr>
                 <td>{{ student.name }}</td>
                 <td>{{ student.email }}</td>
-                <td class="student-id">{{ student.id }}</td>
                 <td>
                   <div class="action-buttons">
-                    <button
-                      type="button"
-                      class="edit-button"
-                      (click)="editStudent(student)"
-                    >
-                      Editar
-                    </button>
+                    @if (hasPermission("update:students")) {
+                      <button
+                        type="button"
+                        class="edit-button"
+                        (click)="editStudent(student)"
+                      >
+                        Editar
+                      </button>
+                    }
 
-                    <button
-                      type="button"
-                      class="delete-button"
-                      (click)="deleteStudent(student)"
-                    >
-                      Excluir
-                    </button>
+                    @if (hasPermission("delete:students")) {
+                      <button
+                        type="button"
+                        class="delete-button"
+                        (click)="deleteStudent(student)"
+                      >
+                        Excluir
+                      </button>
+                    }
                   </div>
                 </td>
               </tr>

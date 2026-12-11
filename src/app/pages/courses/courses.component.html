@@ -4,13 +4,17 @@
       <h2>Cursos</h2>
       <p>Gerencie os cursos disponíveis na plataforma.</p>
     </div>
-
-    <button type="button" class="primary-button" (click)="openForm()">
-      + Novo curso
-    </button>
+    @if (hasPermission("create:courses")) {
+      <button type="button" class="primary-button" (click)="openForm()">
+        + Novo curso
+      </button>
+    }
   </div>
 
-  @if (showForm) {
+  @if (
+    showForm &&
+    (hasPermission("create:courses") || hasPermission("update:courses"))
+  ) {
     <section class="form-section">
       <div class="form-header">
         <h3>{{ editingCourseId ? "Editar curso" : "Novo curso" }}</h3>
@@ -103,8 +107,12 @@
             <tr>
               <th>Nome</th>
               <th>Descrição</th>
-              <th>ID</th>
-              <th>Ações</th>
+              @if (
+                hasPermission("update:courses") ||
+                hasPermission("delete:courses")
+              ) {
+                <th>Ações</th>
+              }
             </tr>
           </thead>
 
@@ -113,26 +121,34 @@
               <tr>
                 <td>{{ course.name }}</td>
                 <td>{{ course.description || "Sem descrição" }}</td>
-                <td class="course-id">{{ course.id }}</td>
-                <td>
-                  <div class="action-buttons">
-                    <button
-                      type="button"
-                      class="edit-button"
-                      (click)="editCourse(course)"
-                    >
-                      Editar
-                    </button>
+                @if (
+                  hasPermission("update:courses") ||
+                  hasPermission("delete:courses")
+                ) {
+                  <td>
+                    <div class="action-buttons">
+                      @if (hasPermission("update:courses")) {
+                        <button
+                          type="button"
+                          class="edit-button"
+                          (click)="editCourse(course)"
+                        >
+                          Editar
+                        </button>
+                      }
 
-                    <button
-                      type="button"
-                      class="delete-button"
-                      (click)="deleteCourse(course)"
-                    >
-                      Excluir
-                    </button>
-                  </div>
-                </td>
+                      @if (hasPermission("delete:courses")) {
+                        <button
+                          type="button"
+                          class="delete-button"
+                          (click)="deleteCourse(course)"
+                        >
+                          Excluir
+                        </button>
+                      }
+                    </div>
+                  </td>
+                }
               </tr>
             }
           </tbody>

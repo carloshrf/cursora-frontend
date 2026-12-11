@@ -73,12 +73,6 @@ tbody tr:last-child td {
   border-bottom: none;
 }
 
-.course-id {
-  color: #94a3b8;
-  font-size: 12px;
-  min-width: 240px;
-}
-
 .feedback {
   padding: 40px 20px;
   text-align: center;

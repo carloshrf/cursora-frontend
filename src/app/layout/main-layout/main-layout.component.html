@@ -23,29 +23,45 @@
           >Dashboard</a
         >
 
-        <a
-          routerLink="/students"
-          routerLinkActive="active"
-          (click)="closeMenu()"
-          >Alunos</a
-        >
+        @if (hasPermission("read:students")) {
+          <a
+            routerLink="/students"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+          >
+            Alunos
+          </a>
+        }
+        @if (hasPermission("read:courses")) {
+          <a
+            routerLink="/courses"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+          >
+            Cursos
+          </a>
+        }
 
-        <a routerLink="/courses" routerLinkActive="active" (click)="closeMenu()"
-          >Cursos</a
-        >
-
-        <a
-          routerLink="/enrollments"
-          routerLinkActive="active"
-          (click)="closeMenu()"
-          >Matrículas</a
-        >
+        @if (hasPermission("read:enrollments")) {
+          <a
+            routerLink="/enrollments"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+          >
+            Matrículas
+          </a>
+        }
 
         <span class="nav-section">SISTEMA</span>
-
-        <a routerLink="/audit" routerLinkActive="active" (click)="closeMenu()"
-          >Auditoria</a
-        >
+        @if (hasPermission("read:audit")) {
+          <a
+            routerLink="/audit"
+            routerLinkActive="active"
+            (click)="closeMenu()"
+          >
+            Auditoria
+          </a>
+        }
       </nav>
     </nav>
   </aside>
